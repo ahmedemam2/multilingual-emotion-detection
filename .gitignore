@@ -1,0 +1,14 @@
+# Virtual Environment
+emotion_env/
+
+# Gecachte Datasets
+cached_datasets/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
