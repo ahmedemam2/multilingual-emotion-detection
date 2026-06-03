@@ -38,8 +38,19 @@ def save_splits(hf_train, hf_val, hf_test):
     hf_test.save_to_disk(f"{SAVE_PATH}/test_set")
     print(f"Train: {len(hf_train)} | Val: {len(hf_val)} | Test: {len(hf_test)}")
 
+# None-Werte in disgust mit 0 ersetzen
+def fix_none_labels(example):
+    for label in EMOTION_LABELS:
+        if example[label] is None:
+            example[label] = 0
+    return example
+
+
 if __name__ == "__main__":
     dataset_eng, dataset_deu = load_data()
     hf_train, hf_val, hf_test = prepare_splits(dataset_eng, dataset_deu)
+    hf_train = hf_train.map(fix_none_labels)
+    hf_val   = hf_val.map(fix_none_labels)
+    hf_test  = hf_test.map(fix_none_labels)
     save_splits(hf_train, hf_val, hf_test)
     print("Daten ist lokal gespeichert")
