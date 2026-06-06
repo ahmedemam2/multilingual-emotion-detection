@@ -51,9 +51,12 @@ if __name__ == "__main__":
     # print(sum(l > 128 for l in lengths)) 256 wäre besser für diesen Datensatz.
     tokenized_train, tokenized_val, tokenized_test = apply_tokenization(hf_train, hf_val, hf_test)
 
-    print("✅ Tokenisierung fertig!")
     print(f"Train:  {len(tokenized_train)} Beispiele")
     print(f"Val:    {len(tokenized_val)} Beispiele")
     print(f"Test:   {len(tokenized_test)} Beispiele")
     print("\nBeispiel Token:")
     print(tokenized_train[0])
+    tokenized_train.save_to_disk(f"{SAVE_PATH}/tokenized_train")
+    tokenized_val.save_to_disk(f"{SAVE_PATH}/tokenized_val")
+    tokenized_test.save_to_disk(f"{SAVE_PATH}/tokenized_test")
+    print("Tokenisierte Daten gespeichert!")

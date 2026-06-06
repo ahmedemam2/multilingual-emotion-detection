@@ -23,10 +23,17 @@ def prepare_splits(dataset_eng, dataset_deu):
 
     hf_train = Dataset.from_pandas(df_train)
     hf_val   = Dataset.from_pandas(df_val)
-    hf_test  = concatenate_datasets([dataset_eng["dev"], dataset_deu["dev"]])
+
+    # Test-Set mit Sprache markieren
+    df_test_eng = dataset_eng["dev"].to_pandas()
+    df_test_deu = dataset_deu["dev"].to_pandas()
+    df_test_eng["language"] = "eng"
+    df_test_deu["language"] = "deu"
+    df_test = pd.concat([df_test_eng, df_test_deu], ignore_index=True)
+    hf_test = Dataset.from_pandas(df_test)
 
     # Pandas-Index-Artefakt entfernen
-    for ds in [hf_train, hf_val]:
+    for ds in [hf_train, hf_val, hf_test]:
         if "__index_level_0__" in ds.column_names:
             ds = ds.remove_columns(["__index_level_0__"])
 
